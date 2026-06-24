@@ -1,0 +1,45 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.env
+.venv/
+venv/
+env/
+
+# Jupyter/runtime output
+.ipynb_checkpoints/
+wandb/
+runs/
+logs/
+
+# Local datasets
+*.csv
+*.tsv
+*.jsonl
+data/
+datasets/
+
+# Model artifacts and training outputs
+checkpoints/
+outputs/
+models/
+merged_model/
+lora_adapters/
+qwen25_*/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

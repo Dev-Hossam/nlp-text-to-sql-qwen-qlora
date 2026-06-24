@@ -1,0 +1,56 @@
+=== TEST RESULTS ===
+  Exact Match: 0.000 (0.0%)
+  Token F1:    0.184
+  BLEU:        0.013
+  EM by complexity: {'Complex': 0.0, 'Medium': 0.0, 'Simple': 0.0, 'Very Complex': 0.0}
+
+=== SUCCESSES ===
+=== FAILURES ===
+  Q: What player played women's singles when marcus ellis heather olver played mixed 
+  Gold: SELECT "Women's singles" FROM table_69550 WHERE "Mixed doubles" = 'marcus ellis heather ol
+  Pred: What assistant played women's singles when marcus ellis heather olver played mixed doubles
+  F1:   0.333
+
+  Q: What is the promotion when the arena was the venue and the event of legends of t
+  Gold: SELECT "Promotion" FROM table_10593 WHERE "Venue" = 'the arena' AND "Event" = 'legends of 
+  Pred: What is the promotion when the arena was the venue and the event of legends of the arena?
+
+  F1:   0.350
+
+  Q: Which 2012 has a 2010 of 0 0?
+  Gold: SELECT "2012" FROM table_6701 WHERE "2010" = '0–0'
+  Pred: Which 2012 has a 2010 of 0 0?
+
+Schema:
+CREATE TABLE table_6701 (
+    "Tournament" text,
+  
+  F1:   0.200
+
+
+=== INTERACTIVE SQL GENERATION ===
+
+[1] Q: Find all customers who placed more than 5 orders in 2023
+    Schema: CREATE TABLE customers (id INT PRIMARY KEY, name TEXT, email TEXT);
+CREATE TABLE...
+    SQL: Find all customers who have placed orders in the last 30 days
+
+Schema:
+CREATE TABLE customers (id INT PRIMARY KEY, name TEXT, email TEXT);
+CREATE TABLE orders (id INT, customer_id INT, order_date DATE, total REAL);
+
+[2] Q: What is the average salary by department, sorted highest first?
+    Schema: CREATE TABLE employees (id INT, name TEXT, department TEXT, salary REAL);...
+    SQL: What is the average salary by department, sorted highest first?
+
+Schema:
+CREATE TABLE employees (id INT, name TEXT, department TEXT, salary REAL);
+
+[3] Q: Find products that have never been ordered
+    Schema: CREATE TABLE products (id INT, name TEXT, price REAL);
+CREATE TABLE order_items ...
+    SQL: Find products that have never been ordered
+
+Schema:
+CREATE TABLE products (id INT, name TEXT, price REAL);
+CREATE TABLE order_items (order_id INT, product_id INT, quantity INT);
